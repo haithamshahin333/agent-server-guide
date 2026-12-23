@@ -3,11 +3,11 @@ FROM langchain/langgraph-api:3.12-wolfi
 
 
 # -- Adding local package . --
-ADD . /deps/my-agent
+COPY . /deps/my-agent
 # -- End of local package . --
 
 # -- Installing all local dependencies --
-RUN for dep in /deps/*; do             echo "Installing $dep";             if [ -d "$dep" ]; then                 echo "Installing $dep";                 (cd "$dep" && PYTHONDONTWRITEBYTECODE=1 uv pip install --system --no-cache-dir -c /api/constraints.txt -e .);             fi;         done
+RUN for dep in /deps/*; do             echo "Installing $dep";             if [ -d "$dep" ]; then                 echo "Installing $dep";                 PYTHONDONTWRITEBYTECODE=1 uv --directory "$dep" pip install --system --no-cache-dir -c /api/constraints.txt -e .;             fi;         done
 # -- End of local dependencies install --
 ENV LANGSERVE_GRAPHS='{"echo": "/deps/my-agent/src/my_agent/echo.py:graph", "agent": "/deps/my-agent/src/my_agent/agent.py:make_agent", "perf": "/deps/my-agent/src/my_agent/perf.py:make_perf_agent"}'
 

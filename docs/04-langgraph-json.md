@@ -91,13 +91,13 @@ once; every build-time key maps to a visible line.
 FROM langchain/langgraph-api:3.12-wolfi
 
 # -- Adding local package . --
-ADD . /deps/my-agent
+COPY . /deps/my-agent
 # -- End of local package . --
 
 # -- Installing all local dependencies --
-RUN for dep in /deps/*; do echo "Installing $dep"; if [ -d "$dep" ]; then echo "Installing $dep"; (cd "$dep" && PYTHONDONTWRITEBYTECODE=1 uv pip install --system --no-cache-dir -c /api/constraints.txt -e .); fi; done
+RUN for dep in /deps/*; do echo "Installing $dep"; if [ -d "$dep" ]; then echo "Installing $dep"; PYTHONDONTWRITEBYTECODE=1 uv --directory "$dep" pip install --system --no-cache-dir -c /api/constraints.txt -e .; fi; done
 # -- End of local dependencies install --
-ENV LANGSERVE_GRAPHS='{"echo": "/deps/my-agent/src/my_agent/echo.py:graph", "agent": "/deps/my-agent/src/my_agent/agent.py:make_agent"}'
+ENV LANGSERVE_GRAPHS='{"echo": "/deps/my-agent/src/my_agent/echo.py:graph", "agent": "/deps/my-agent/src/my_agent/agent.py:make_agent", "perf": "/deps/my-agent/src/my_agent/perf.py:make_perf_agent"}'
 
 # -- Ensure user deps didn't inadvertently overwrite langgraph-api
 RUN mkdir -p /api/langgraph_api /api/langgraph_runtime /api/langgraph_license && touch /api/langgraph_api/__init__.py /api/langgraph_runtime/__init__.py /api/langgraph_license/__init__.py
@@ -115,7 +115,7 @@ WORKDIR /deps/my-agent
 | Dockerfile line | Controlled by | What changes if you edit the key |
 | --- | --- | --- |
 | `FROM langchain/langgraph-api:3.12-wolfi` | `python_version` + `image_distro`, or `base_image` | `python_version: "3.11"` gives `:3.11-wolfi`; dropping `image_distro` gives `:3.12` (Debian). `base_image` replaces the repository *and* supplies a version prefix; the CLI then appends `-py<version>-<distro>`. See the composition table below. |
-| `ADD . /deps/my-agent` and the install loop | `dependencies` | Each local path entry becomes an `ADD` into `/deps/<name>` and is pip-installed. PyPI names become a `pip install` line instead. `ADD .` copies the **whole directory**, so a `.dockerignore` next to `langgraph.json` is mandatory; without one the sample image contained `.venv` (196MB), `.env` and `.langgraph_api/` (inspected in the built image). `langgraph dockerfile --add-docker-compose` writes one; the plain command does not. See [module 07](./07-standalone-helm-deploy.md#practical-build-rules). |
+| `COPY . /deps/my-agent` and the install loop | `dependencies` | Each local path entry becomes a `COPY` into `/deps/<name>` and is pip-installed. PyPI names become a `pip install` line instead. `COPY .` copies the **whole directory**, so a `.dockerignore` next to `langgraph.json` is mandatory; without one the sample image contained `.venv` (196MB), `.env` and `.langgraph_api/` (inspected in the built image). `langgraph dockerfile --add-docker-compose` writes one; the plain command does not. See [module 07](./07-standalone-helm-deploy.md#practical-build-rules). |
 | `-c /api/constraints.txt` | fixed | The base image pins the versions of `langgraph`, `langgraph-api` and friends. Your `pyproject.toml` cannot upgrade them past the server's constraints; the last two `RUN` lines re-install the server package to guarantee that. |
 | `uv pip install` vs `pip install` | `pip_installer` | `"pip"` switches the loop to plain pip. Default is uv (docs: "From version 0.3 onward the default strategy is to run `uv pip`"). |
 | `ENV LANGSERVE_GRAPHS=...` | `graphs` | Paths are rewritten from `./src/...` to `/deps/my-agent/src/...`. This is the only place the graph map lives inside the image. |
@@ -147,22 +147,22 @@ Types and defaults below are quoted from the CLI reference unless marked otherwi
 | `keep_pkg_tools` | `true`, `false`, or list of `"pip"`, `"setuptools"`, `"wheel"` | `false` (uninstall all three) | Keep packaging tools in the final image if something needs them at runtime. Added in v0.3.4. |
 | `api_version` | string such as `"0.3"` | latest | Pin the semantic version of the Agent Server used for the build. Check the changelog before pinning: https://docs.langchain.com/langsmith/agent-server-changelog. Added in v0.3.7. |
 
-`api_version` versus `base_image`, as actually rendered by `langgraph dockerfile` (CLI 0.4.18) for a
+`api_version` versus `base_image`, as actually rendered by `langgraph dockerfile` (CLI 0.5.2; identical on 0.4.18) for a
 `python_version: "3.12"`, `image_distro: "wolfi"` project, with the resulting tag checked against Docker Hub:
 
 | Keys set | `FROM` line produced | Tag exists on Docker Hub? |
 | --- | --- | --- |
 | neither | `langchain/langgraph-api:3.12-wolfi` | yes (this is what the sample uses) |
 | `api_version: "0.2"` only | `langchain/langgraph-api:0.2-py3.12-wolfi` | no (also 404 for 0.3, 0.4, 0.14) |
-| `base_image: "langchain/langgraph-server:0.2"` only | `langchain/langgraph-server:0.2-py3.12-wolfi` | yes (0.3, 0.4, 0.14 and exact versions such as 0.13.5 also exist) |
+| `base_image: "langchain/langgraph-server:0.2"` only | `langchain/langgraph-server:0.2-py3.12-wolfi` | yes (0.3, 0.4, 0.14, 0.20 and exact versions such as 0.20.7 also exist) |
 | `base_image: "langchain/langgraph-server"` (no version) | `langchain/langgraph-server-py3.12-wolfi` | no; the reference is malformed |
 | both `base_image: "...:0.2"` and `api_version: "0.2"` | `langchain/langgraph-server:0.2:0.2-py3.12-wolfi` | no; the reference is malformed |
 
 The docs describe `api_version` in the context of Cloud builds ("builds in Cloud deployments use the
 latest stable version of the server"). For an image you build yourself, pin the server with
 `base_image` set to `langchain/langgraph-server:<version>`, and for an internal mirror keep the same
-shape: `registry.example.internal/mirror/langchain/langgraph-server:0.14`, mirroring the
-`0.14-py3.12-wolfi` tag family. If your pipeline prefers to own the `FROM` line outright, that is
+shape: `registry.example.internal/mirror/langchain/langgraph-server:0.20`, mirroring the
+`0.20-py3.12-wolfi` tag family. If your pipeline prefers to own the `FROM` line outright, that is
 also fine: `langgraph dockerfile` output is a plain Dockerfile you may edit before building.
 
 **FIPS images are the case where you must own the `FROM` line.** LangChain publishes `-fips`
@@ -170,8 +170,8 @@ variants of the Wolfi Agent Server images, built on Chainguard FIPS bases
 ([Agent Server changelog](https://docs.langchain.com/langsmith/agent-server-changelog),
 [FIPS-compliant images](https://docs.langchain.com/langsmith/self-host-fips)), and the tags mirror
 the non-FIPS names: `langchain/langgraph-api:3.12-wolfi-fips` and
-`langchain/langgraph-server:0.14-py3.12-wolfi-fips` both exist on Docker Hub (checked while
-writing). Neither `image_distro` nor `base_image` can produce that tag, because the CLI appends its
+`langchain/langgraph-server:0.20-py3.12-wolfi-fips` both exist on Docker Hub (checked
+2026-12-23). Neither `image_distro` nor `base_image` can produce that tag, because the CLI appends its
 own `-py<version>-<distro>` suffix and has no FIPS distro. The sample's `build.sh` therefore takes
 a `BASE_IMAGE` override that rewrites the first line after rendering; [module 07](./07-standalone-helm-deploy.md#fips-builds)
 shows the build and the in-image FIPS self-test.
@@ -295,7 +295,7 @@ This is a starting point, not a mandate. Every key has a one-line reason.
   "env": ".env",
   "python_version": "3.12",
   "image_distro": "wolfi",
-  "base_image": "registry.example.internal/mirror/langchain/langgraph-server:0.14",
+  "base_image": "registry.example.internal/mirror/langchain/langgraph-server:0.20",
   "keep_pkg_tools": false,
   "auth": {
     "path": "./src/my_agent/auth.py:auth",

@@ -14,7 +14,7 @@
 source "$(dirname "${BASH_SOURCE[0]}")/_common.sh"
 
 if [ ! -f "$APP_DIR/.dockerignore" ]; then
-  echo "ERROR: $APP_DIR/.dockerignore is missing. The generated Dockerfile runs 'ADD . /deps/<name>'," >&2
+  echo "ERROR: $APP_DIR/.dockerignore is missing. The generated Dockerfile runs 'COPY . /deps/<name>'," >&2
   echo "       which would copy .env, .venv and .git into the image. Add a .dockerignore first (see module 07)." >&2
   exit 3
 fi
@@ -27,8 +27,14 @@ if [ -f "$DOCKERFILE" ] && ! diff -q "$DOCKERFILE" "$tmp/Dockerfile" >/dev/null;
 fi
 mv "$tmp/Dockerfile" "$DOCKERFILE"
 if [ -n "${BASE_IMAGE:-}" ]; then
+  # Only image-reference characters, so the value cannot break out of the sed expression below.
+  if ! printf '%s' "$BASE_IMAGE" | grep -Eq '^[A-Za-z0-9._/:@-]+$'; then
+    echo "ERROR: BASE_IMAGE='$BASE_IMAGE' is not a plain image reference." >&2
+    exit 4
+  fi
   log "Overriding base image -> $BASE_IMAGE"
-  sed -i "1s#^FROM .*#FROM $BASE_IMAGE#" "$DOCKERFILE"
+  # -i.bak works with both GNU sed (Linux CI) and BSD sed (macOS); plain -i fails on BSD.
+  sed -i.bak "1s#^FROM .*#FROM $BASE_IMAGE#" "$DOCKERFILE" && rm -f "$DOCKERFILE.bak"
 fi
 head -1 "$DOCKERFILE"
 

@@ -140,7 +140,7 @@ To pin the server version instead of tracking the latest tag, set `base_image`, 
 
 ```dockerfile
 # -- Adding local package . --
-ADD . /deps/my-agent
+COPY . /deps/my-agent
 # -- End of local package . --
 ```
 Each entry in `dependencies` that points at a local directory is copied under `/deps/<name>`. The
@@ -149,7 +149,7 @@ Each entry in `dependencies` that points at a local directory is copied under `/
 
 ```dockerfile
 # -- Installing all local dependencies --
-RUN for dep in /deps/*; do ... (cd "$dep" && PYTHONDONTWRITEBYTECODE=1 uv pip install --system --no-cache-dir -c /api/constraints.txt -e .); ... done
+RUN for dep in /deps/*; do ... PYTHONDONTWRITEBYTECODE=1 uv --directory "$dep" pip install --system --no-cache-dir -c /api/constraints.txt -e .; ... done
 # -- End of local dependencies install --
 ```
 Every local package is installed editable with `uv pip`, constrained by `/api/constraints.txt` so
@@ -197,7 +197,7 @@ Inspecting the built image confirms what the base image bakes in:
 $ docker image inspect my-agent:dev
 entrypoint=["/storage/entrypoint.sh"]  cmd=null  workdir=/deps/my-agent
 env: PORT=8000  N_JOBS_PER_WORKER=10  LANGSERVE_GRAPHS={...}
-size: 774MB
+size: 609MB   (langgraph-api 0.20.7; 774MB on 0.14.1)
 ```
 
 ### FIPS builds
@@ -207,7 +207,7 @@ of the Wolfi Agent Server images, built on Chainguard FIPS bases with a FIPS-com
 server and FIPS-mode OpenSSL ([Agent Server changelog](https://docs.langchain.com/langsmith/agent-server-changelog),
 [FIPS-compliant images](https://docs.langchain.com/langsmith/self-host-fips)). The tags follow the
 non-FIPS names with a `-fips` suffix; `langchain/langgraph-api:3.12-wolfi-fips` and
-`langchain/langgraph-server:0.14-py3.12-wolfi-fips` were both present on Docker Hub while writing,
+`langchain/langgraph-server:0.20-py3.12-wolfi-fips` were both present on Docker Hub (checked 2026-12-23),
 with per-architecture `-amd64` and `-arm64` tags alongside.
 
 `langgraph.json` cannot select them: `image_distro` accepts only `debian`, `wolfi` and `bookworm`
@@ -221,20 +221,21 @@ BASE_IMAGE=langchain/langgraph-api:3.12-wolfi-fips IMAGE_TAG=fips ./sample/pipel
 
 This was built while writing the guide. The rest of the generated Dockerfile (the `/deps` install,
 the `LANGSERVE_GRAPHS` line, the Wolfi package clean-up) applied unchanged, the resulting image was
-776MB against 774MB for the non-FIPS build, and it carries the same `langgraph-api` 0.14.1. The
+619MB against 609MB for the non-FIPS build, and it carries the same `langgraph-api` 0.20.7. The
 Chainguard self-test tool the docs describe is present in the built application image, not only in
-the base, so a pipeline can assert FIPS mode on every build:
+the base, so a pipeline can assert FIPS mode on every build. The tool prints its report to stderr
+and exits non-zero on failure, so test the exit code rather than parsing the text:
 
 ```
-$ docker run --rm --entrypoint sh my-agent:fips -c 'openssl-fips-test | tail -9; python -c "import importlib.metadata as m; print(m.version(\"langgraph-api\"))"'
-FIPS cryptographic module provider details (fips.so):
-        name:           Chainguard FIPS Provider for OpenSSL
-        version:        3.4.0
-        build:          3.4.0-r5
-Locate applicable certificate(s) at: CMVP #5132 (with entropy #E191)
-Lifecycle assurance satisfied.
-0.14.1
+$ docker run --rm --entrypoint sh my-agent:fips -c 'openssl-fips-test >/dev/null 2>&1 && echo "FIPS self-test passed"; python -c "import importlib.metadata as m; print(m.version(\"langgraph-api\"))"'
+FIPS self-test passed
+0.20.7
 ```
+
+In the full report, captured on the same image: `35 out of 35 self-tests passed`, provider
+"Chainguard FIPS Provider for OpenSSL" version 3.6.0 (build 3.6.0-r4), certificate CMVP #5523, and
+"Lifecycle assurance satisfied." (On 0.14.1 the provider was 3.4.0, CMVP #5132.)
+
 
 Keep the Python version and distro family in `langgraph.json` aligned with the override (`3.12`
 and `wolfi` here) so the clean-up steps still match the base. Two boundaries from the docs: the
@@ -246,7 +247,7 @@ to the platform images, including `langchain/langgraph-operator-fips` ([module 0
 
 ### Practical build rules
 
-**Rule zero: ship a `.dockerignore`.** The generated Dockerfile's `ADD . /deps/<name>` copies the
+**Rule zero: ship a `.dockerignore`.** The generated Dockerfile's `COPY . /deps/<name>` copies the
 entire project directory into the image. The first `my-agent:dev` image built for this guide was
 inspected afterwards and contained the project's `.venv` (196MB), its `.env`, the dev server's
 `.langgraph_api/` state and `.pytest_cache/`; only placeholders were in that `.env`, but with a real
@@ -306,7 +307,7 @@ was created even though the server did not come up; the Compose volume now holds
 database. Second, `curl /ok` returned nothing, which is the same symptom you will see on Kubernetes
 as a `CrashLoopBackOff` with the readiness probe failing. Set `LANGSMITH_API_KEY` (development) or
 `LANGGRAPH_CLOUD_LICENSE_KEY` (production) in your shell or `.env` and re-run; the docs show
-`{"ok":true}` as the expected response
+`{"ok":true}` as the expected response (0.16 and later add a `services` map, which `smoke.sh` accepts)
 ([Docker Compose section](https://docs.langchain.com/langsmith/deploy-standalone-server#docker-compose)).
 
 With `LANGSMITH_API_KEY` present (Compose reads it from `sample/.env` or the shell), the same
@@ -590,7 +591,7 @@ $ ./sample/pipeline/smoke.sh
 ==> Port-forwarding svc/agent-server-langgraph-cloud-api-server -> localhost:8080
 ==> GET http://127.0.0.1:8080/ok
 <no response>
-SMOKE FAILED: /ok did not return {"ok":true}. Pods not Ready? Check: kubectl -n agent-server get pods
+SMOKE FAILED: /ok did not report "ok": true. Pods not Ready? Check: kubectl -n agent-server get pods
 ```
 
 This is the failure mode you want a pipeline to have: `deploy.sh` exits non-zero because `--wait`

@@ -27,7 +27,10 @@ fail() { echo "SMOKE FAILED: $*" >&2; exit 1; }
 log "GET $BASE_URL/ok"
 ok="$(curl -s -m 10 "$BASE_URL/ok" || true)"
 echo "${ok:-<no response>}"
-[ "$ok" = '{"ok":true}' ] || fail "/ok did not return {\"ok\":true}. Pods not Ready? Check: kubectl -n $NAMESPACE get pods"
+# Parse rather than compare strings: since langgraph-api 0.16 the body also carries a "services" map,
+# e.g. {"ok":true,"services":{"database":"skipped","core_api":"healthy"}}.
+printf '%s' "$ok" | python3 -c 'import sys,json; sys.exit(0 if json.load(sys.stdin).get("ok") is True else 1)' 2>/dev/null \
+  || fail "/ok did not report \"ok\": true. Pods not Ready? Check: kubectl -n $NAMESPACE get pods"
 
 log "GET $BASE_URL/info"
 curl -s -m 10 "$BASE_URL/info" | python3 -c 'import sys,json; d=json.load(sys.stdin); print("version", d["version"], "host.kind", d["host"]["kind"])' \

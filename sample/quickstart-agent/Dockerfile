@@ -3,11 +3,11 @@ FROM langchain/langgraph-api:3.12-wolfi
 
 
 # -- Adding local package . --
-ADD . /deps/quickstart-agent
+COPY . /deps/quickstart-agent
 # -- End of local package . --
 
 # -- Installing all local dependencies --
-RUN for dep in /deps/*; do             echo "Installing $dep";             if [ -d "$dep" ]; then                 echo "Installing $dep";                 (cd "$dep" && PYTHONDONTWRITEBYTECODE=1 uv pip install --system --no-cache-dir -c /api/constraints.txt -e .);             fi;         done
+RUN for dep in /deps/*; do             echo "Installing $dep";             if [ -d "$dep" ]; then                 echo "Installing $dep";                 PYTHONDONTWRITEBYTECODE=1 uv --directory "$dep" pip install --system --no-cache-dir -c /api/constraints.txt -e .;             fi;         done
 # -- End of local dependencies install --
 ENV LANGSERVE_GRAPHS='{"deep_agent": "/deps/quickstart-agent/src/quickstart_agent/agent.py:agent"}'
 

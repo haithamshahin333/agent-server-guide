@@ -306,7 +306,7 @@ Every Agent Server, local or deployed, exposes the same HTTP API. Captured from 
 curl -s http://127.0.0.1:2024/ok
 ```
 ```json
-{"ok":true}
+{"ok":true,"services":{"database":"skipped","core_api":"healthy"}}
 ```
 
 ```bash
@@ -314,14 +314,21 @@ curl -s http://127.0.0.1:2024/info
 ```
 ```json
 {
-    "version": "0.14.1",
-    "langgraph_py_version": "1.2.11",
+    "version": "0.20.7",
+    "langgraph_py_version": "1.3.6",
     "flags": {
         "assistants": true,
         "crons": true,
         "langsmith": false,
         "langsmith_tracing_replicas": true,
-        "langsmith_tracing_session_on_runs": true
+        "langsmith_tracing_session_on_runs": true,
+        "langsmith_tracing_address": true,
+        "mcp": true,
+        "stream_namespaces": true,
+        "stream_lifecycle": true,
+        "cron_stream_lifecycle": true,
+        "strict_resume": true,
+        "transcript": false
     },
     "host": {
         "kind": "self-hosted",
@@ -333,7 +340,7 @@ curl -s http://127.0.0.1:2024/info
 }
 ```
 
-`version` is the Agent Server (`langgraph-api`) version, `0.14.1` here, and `langgraph_py_version` is the LangGraph library your code runs on. Both are worth logging in your pipeline.
+`version` is the Agent Server (`langgraph-api`) version, `0.20.7` here, and `langgraph_py_version` is the LangGraph library your code runs on. Both are worth logging in your pipeline.
 
 The server created one assistant per graph at startup:
 
@@ -432,7 +439,7 @@ sleep 5 && curl -s http://127.0.0.1:2024/ok && curl -s -X POST http://127.0.0.1:
   -H 'Content-Type: application/json' -d '{}' | python3 -c "import sys,json; print([a['graph_id'] for a in json.load(sys.stdin)])"
 ```
 
-Expected: `2 passed`, `{"ok":true}`, and `['agent', 'echo']` (order may vary).
+Expected: `2 passed`, `{"ok":true,...}`, and `['agent', 'echo']` (order may vary).
 
 ## Gotchas
 
@@ -445,6 +452,8 @@ Expected: `2 passed`, `{"ok":true}`, and `['agent', 'echo']` (order may vary).
 **The graph ID is your public API.** Clients pass it as `assistant_id`; renaming it breaks them.
 
 **Do not configure a checkpointer or store in code.** The server injects both at runtime and needs to own them ([Graph loading and compilation](https://docs.langchain.com/langsmith/agent-server#graph-loading-and-compilation)). Passing your own to `compile()` or `create_agent()` will conflict with the server's persistence.
+
+**Upgrading the CLI can hide your local threads.** `langgraph dev` keeps its state in `.langgraph_api/` between restarts (on 0.20.7 a `core.sqlite` database behind a local Go core service; on 0.14 pickle files). After the upgrade from `langgraph-api` 0.14 to 0.20 the dev server logged `Ignoring local data from an older format that this version no longer reads` and started empty (captured). Nothing is lost on a real deployment, whose state is in PostgreSQL; locally, delete `.langgraph_api/` and recreate test threads.
 
 **`.env` is for local runs only.** Nothing in a container reads it. Provide the same variables as container environment.
 

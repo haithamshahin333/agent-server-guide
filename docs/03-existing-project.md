@@ -201,7 +201,7 @@ class CustomHeaderMiddleware(BaseHTTPMiddleware):
 app.add_middleware(CustomHeaderMiddleware)
 ```
 
-Custom middleware is Python-only and requires `langgraph-api>=0.0.26`; the sample image is far newer (0.14.1).
+Custom middleware is Python-only and requires `langgraph-api>=0.0.26`; the sample image is far newer (0.20.7).
 
 Two `http` flags decide how your app interacts with the server's authentication ([CLI configuration file reference](https://docs.langchain.com/langsmith/cli#configuration-file)):
 
