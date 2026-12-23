@@ -4,6 +4,10 @@
 
 Everything else in this guide builds on two ideas: what an Agent Server actually is, and the fact that a self-hosted team has exactly two sensible ways to run one. If you read only one module before a design meeting, read this one. It defines the vocabulary, shows the moving parts, and gives you a decision table for choosing between LangSmith Deployments and the standalone Agent Server.
 
+> New to agents, the Agent Server and the SDKs? Read [Start here: the three layers](./00-layers.md)
+> first. It explains what you build, what the server adds, and how clients call it, before this
+> module turns to infrastructure.
+
 ## The Agent Server in one paragraph
 
 The **Agent Server** is a long-running HTTP service, shipped by LangChain as a container image, that hosts your agent code and exposes it through a standard REST API. You give it one or more **graphs** (your agent logic, usually written with LangGraph, but any framework can live inside a graph node). It gives back **assistants** (named configurations of a graph), **threads** (durable conversations with saved state), **runs** (individual executions, streamed or in the background), **cron jobs** (runs on a schedule), and a long-term **store** (memory that survives across threads). Under the hood it keeps all of that in PostgreSQL, uses Redis to coordinate work, and executes runs through a durable task queue so that a crash mid-run resumes from the last checkpoint instead of starting over. The product name for the managed side of this is **LangSmith Deployment**; the runtime itself is the Agent Server ([Agent Server overview](https://docs.langchain.com/langsmith/agent-server)).
@@ -109,6 +113,7 @@ Before the deployment modules you will need the following. None of it is needed 
 
 | Module | Who should read it | What you leave with |
 | --- | --- | --- |
+| [Start here](./00-layers.md) | Anyone new to agents or the Agent Server | The three layers (agent, server, client) and the boundary between each |
 | [01 Concepts](./01-concepts.md) | Everyone | The vocabulary: graphs, assistants, threads, runs, checkpoints, store, queue |
 | [02 New project](./02-new-project.md) | Developers | A running local server and the sample app used by every later module |
 | [03 Existing project](./03-existing-project.md) | Developers with code already | How to wrap what you have so the server can host it |

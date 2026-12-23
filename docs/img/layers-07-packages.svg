@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 430" width="1190" height="430" role="img" aria-label="Which package belongs to which layer">
+<title>Which package belongs to which layer</title>
+
+<style>
+  .bg{fill:#F2F8FE}
+  .panel{fill:#D9EAF9;stroke:#1570D8;stroke-width:2.5}
+  .group{fill:#E3F0FB;stroke:#9FCBF0;stroke-width:2}
+  .box{fill:#F4F9FE;stroke:#9FCBF0;stroke-width:2}
+  .you{fill:#FFFFFF;stroke:#1570D8;stroke-width:2.5}
+  .chip{fill:#FFFFFF;stroke:#9FCBF0;stroke-width:1.5}
+  .warn{fill:#FFF6E5;stroke:#E0A43A;stroke-width:2}
+  .tab{fill:#1570D8}
+  .tabtext{fill:#FFFFFF;font-weight:600;font-size:18px}
+  .t{fill:#14243B;font-weight:600;font-size:19px}
+  .s{fill:#3D5A80;font-size:14.5px}
+  .m{fill:#3D5A80;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .lbl{fill:#3D5A80;font-size:14px}
+  .glabel{fill:#14243B;font-weight:600;font-size:17px}
+  .h{fill:#14243B;font-weight:700;font-size:16px;letter-spacing:.04em}
+  .ln{fill:none;stroke:#3D556F;stroke-width:2}
+  .dash{fill:none;stroke:#3D556F;stroke-width:2;stroke-dasharray:6 6}
+  .head{fill:#3D556F}
+  text{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#0A1322}
+    .panel{fill:#0F2340;stroke:#4A9BF5}
+    .group{fill:#12294A;stroke:#2F5C90}
+    .box{fill:#152E52;stroke:#2F5C90}
+    .you{fill:#0A1A30;stroke:#4A9BF5}
+    .chip{fill:#0A1A30;stroke:#2F5C90}
+    .warn{fill:#2E2410;stroke:#B8862C}
+    .tab{fill:#2B7DE0}
+    .t,.glabel,.h{fill:#E6F0FB}
+    .s,.m,.lbl{fill:#A3BBD8}
+    .ln,.dash{stroke:#8CA3BA}
+    .head{fill:#8CA3BA}
+  }
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path class="head" d="M0,0 L10,5 L0,10 z"/>
+  </marker>
+</defs>
+
+<rect class="bg" x="0" y="0" width="1190" height="430" rx="28"/>
+<rect class="tab" x="40" y="32" width="184" height="52" rx="14"/>
+<rect class="panel" x="40" y="70" width="350" height="250" rx="22"/>
+<text class="tabtext" x="60" y="57" text-anchor="start">Layer 1 · Build</text>
+<rect class="box" x="65" y="100" width="300" height="44" rx="12"/>
+<text class="m" x="215" y="128" text-anchor="middle">langgraph</text>
+<rect class="box" x="65" y="158" width="300" height="44" rx="12"/>
+<text class="m" x="215" y="186" text-anchor="middle">langchain</text>
+<rect class="box" x="65" y="216" width="300" height="44" rx="12"/>
+<text class="m" x="215" y="244" text-anchor="middle">deepagents</text>
+<text class="s" x="215" y="298" text-anchor="middle">you write code with these</text>
+<rect class="tab" x="420" y="32" width="184" height="52" rx="14"/>
+<rect class="panel" x="420" y="70" width="350" height="250" rx="22"/>
+<text class="tabtext" x="440" y="57" text-anchor="start">Layer 2 · Serve</text>
+<rect class="box" x="445" y="100" width="300" height="44" rx="12"/>
+<text class="m" x="595" y="128" text-anchor="middle">langgraph-api</text>
+<rect class="box" x="445" y="158" width="300" height="44" rx="12"/>
+<text class="m" x="595" y="186" text-anchor="middle">langgraph-cli</text>
+<rect class="box" x="445" y="216" width="300" height="44" rx="12"/>
+<text class="m" x="595" y="244" text-anchor="middle">langgraph-cloud (Helm)</text>
+<text class="s" x="595" y="298" text-anchor="middle">the server, its CLI, its chart</text>
+<rect class="tab" x="800" y="32" width="174" height="52" rx="14"/>
+<rect class="panel" x="800" y="70" width="350" height="250" rx="22"/>
+<text class="tabtext" x="820" y="57" text-anchor="start">Layer 3 · Call</text>
+<rect class="box" x="825" y="100" width="300" height="44" rx="12"/>
+<text class="m" x="975" y="128" text-anchor="middle">langgraph-sdk (Python)</text>
+<rect class="box" x="825" y="158" width="300" height="44" rx="12"/>
+<text class="m" x="975" y="186" text-anchor="middle">@langchain/langgraph-sdk</text>
+<rect class="box" x="825" y="216" width="300" height="44" rx="12"/>
+<text class="m" x="975" y="244" text-anchor="middle">@langchain/react</text>
+<text class="s" x="975" y="298" text-anchor="middle">clients and UI hooks</text>
+<rect class="group" x="40" y="350" width="1110" height="50" rx="14"/>
+<text class="s" x="595.0" y="382.0" text-anchor="middle">LangSmith (optional): traces from every layer, plus Deployments to run layer 2 for you</text>
+</svg>

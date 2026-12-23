@@ -10,10 +10,10 @@ the full surface with real requests against the sample, and shows each call thre
 `curl`, the Python SDK (software development kit) and the JavaScript SDK.
 
 Every example below marked **captured** was run in this session against `langgraph dev` serving
-[`../sample/my-agent`](../sample/my-agent) (Agent Server 0.14.1, LangGraph 1.2.11). Everything else
+[`../sample/my-agent`](../sample/my-agent) (Agent Server 0.20.7, LangGraph 1.3.6). Everything else
 is quoted from the documentation and linked.
 
-## The map: 63 operations in 10 groups
+## The map: 65 operations in 10 groups
 
 The server publishes its own OpenAPI document. Fetching `http://127.0.0.1:2024/openapi.json` and
 grouping operations by tag gave this list (captured):
@@ -21,15 +21,20 @@ grouping operations by tag gave this list (captured):
 | Group | Ops | Paths |
 | --- | --- | --- |
 | Assistants | 12 | `POST /assistants`, `POST /assistants/count`, `POST /assistants/search`, `GET/PATCH/DELETE /assistants/{id}`, `GET .../graph`, `GET .../schemas`, `GET .../subgraphs`, `GET .../subgraphs/{namespace}`, `POST .../versions`, `POST .../latest` |
-| Threads | 15 | `POST /threads`, `POST /threads/count`, `POST /threads/search`, `POST /threads/prune`, `GET/PATCH/DELETE /threads/{id}`, `POST .../copy`, `GET .../state`, `POST .../state`, `GET .../state/{checkpoint_id}`, `POST .../state/checkpoint`, `GET .../history`, `POST .../history`, `GET .../stream` |
-| Streaming | 2 | `POST /threads/{id}/stream/events`, `POST /threads/{id}/commands` (protocol v2) |
+| Threads | 16 | `POST /threads`, `POST /threads/count`, `POST /threads/search`, `POST /threads/prune`, `GET/PATCH/DELETE /threads/{id}`, `POST .../copy`, `GET .../state`, `POST .../state`, `GET .../state/{checkpoint_id}`, `POST .../state/checkpoint`, `GET .../history`, `POST .../history`, `GET .../stream`, `GET .../storage` |
+| Streaming | 2 | `POST /threads/{id}/stream/events`, `POST /threads/{id}/commands` (deprecated since 0.20.3) |
 | Thread Runs | 10 | `GET/POST /threads/{id}/runs`, `POST .../runs/stream`, `POST .../runs/wait`, `GET/DELETE .../runs/{run_id}`, `GET .../runs/{run_id}/join`, `GET .../runs/{run_id}/stream`, `POST .../runs/{run_id}/cancel`, `POST /runs/cancel` |
 | Stateless Runs | 4 | `POST /runs`, `POST /runs/stream`, `POST /runs/wait`, `POST /runs/batch` |
 | Crons | 7 | `POST /runs/crons`, `POST /runs/crons/search`, `POST /runs/crons/count`, `GET/PATCH/DELETE /runs/crons/{id}`, `POST /threads/{id}/runs/crons` |
 | Store | 5 | `PUT/GET/DELETE /store/items`, `POST /store/items/search`, `POST /store/namespaces` |
 | A2A | 1 | `POST /a2a/{assistant_id}` |
-| MCP | 3 | `GET/POST/DELETE /mcp/` |
-| System | 4 | `GET /ok`, `GET /info`, `GET /metrics`, `GET /docs` |
+| MCP | 3 | `POST /mcp` (listed `GET` and `DELETE` return `405` since 0.18) |
+| System | 5 | `GET /`, `GET /ok`, `GET /info`, `GET /metrics`, `GET /docs` |
+
+`GET /` is an alias of `/ok` for load balancers. `GET /threads/{id}/storage` reports the bytes a
+thread's checkpoints occupy in the built-in checkpointer (checkpoints, channel values per channel,
+pending writes) and returns `501` with a custom checkpointer. Both are new since 0.14; on 0.14.1
+the count was 63.
 
 The interactive version of this table is served by every deployment at `/docs`
 (captured: `GET /docs` returned `HTTP 200 text/html`). The published reference is at
@@ -80,11 +85,11 @@ session and produced the outputs shown in the Threads section.
 removes the other three (module 04). Captured:
 
 ```text
-GET /ok   -> {"ok":true}
+GET /ok   -> {"ok":true,"services":{"database":"skipped","core_api":"healthy"}}
 GET /info -> {
-  "version": "0.14.1",
-  "langgraph_py_version": "1.2.11",
-  "flags": {"assistants": true, "crons": true, "langsmith": false, ...},
+  "version": "0.20.7",
+  "langgraph_py_version": "1.3.6",
+  "flags": {"assistants": true, "crons": true, "langsmith": false, "mcp": true, ...},
   "host": {"kind": "self-hosted", "project_id": null, "revision_id": null, "tenant_id": null}
 }
 ```
@@ -352,16 +357,27 @@ data: [{"content":"echo: first turn","type":"ai",...}, {"langgraph_node":"respon
 
 event: updates
 data: {"respond":{"messages":[{"content":"echo: first turn","type":"ai",...}]}}
+
+event: end
+data: {"run_id":"01a2a32c-...","status":"success"}
 ```
 
 Captured event counts when asking for many modes at once
 (`["debug","values","updates","messages-tuple","custom","checkpoints","tasks"]`) on the
-single-node echo graph: `metadata` 1, `values` 2, `updates` 1, `messages` 1, `debug` 2,
-`tasks` 2, and no `custom` event because the graph emits none. With `stream_mode: "values"`
-alone the stream was `metadata, values, values` (the input state, then the final state).
+single-node echo graph: `metadata` 1, `values` 2, `updates` 1, `messages` 1, `checkpoints` 3,
+`debug` 5, `tasks` 2, `end` 1, and no `custom` event because the graph emits none. With
+`stream_mode: "values"` alone the stream was `metadata, values, values, end` (the input state, then
+the final state). (On 0.14.1 the same request gave `debug` 2, no `checkpoints` and no `end`.)
 
 Every stream starts with a `metadata` event carrying the `run_id`. Keep it: it is what you
-need to `join` or cancel the run later.
+need to `join` or cancel the run later. Every stream also ends with an `end` event whose data is
+`{"run_id": ..., "status": ...}`, so a client learns how the run finished without a second call.
+A client that fails on unknown event names needs updating for it.
+
+The two "Streaming" tag endpoints are deprecated as of 0.20.3: captured on 0.20.7, a request to
+`POST /threads/{id}/stream/events` carried `deprecation: @1796947200` and a `link` header to
+https://docs.langchain.com/langsmith/event-streaming. Use `runs/stream` and
+`GET /threads/{id}/stream` instead. The paragraph below describes them as they were on 0.14.
 
 Resumability: set `stream_resumable: true` on the run to have the server buffer events so a
 client that disconnects can re-attach with `GET /threads/{id}/runs/{run_id}/stream`
@@ -520,8 +536,8 @@ what a self-hosted server does about authentication by default (nothing).
 
 ## Frontend note
 
-For browser and mobile clients the LangChain `useStream` React hook (also available for Vue,
-Svelte and Angular) and the prebuilt Agent Chat UI wrap the thread and streaming calls above.
+For browser and mobile clients the LangChain `useStream` React hook (`npm install @langchain/react
+@langchain/core`; also available for Vue, Svelte and Angular) and the prebuilt Agent Chat UI wrap the thread and streaming calls above.
 Both expect a messages-based graph such as the sample's `echo` and `agent`; they render
 `stream.messages`, so a graph whose state has no `messages` key has nothing for them to show.
 
@@ -530,7 +546,7 @@ and enter the graph ID (`echo`) and the server URL (`http://localhost:2024`). To
 the hook manages thread creation, run submission, streaming and message state:
 
 ```tsx
-import { useStream } from "@langchain/langgraph-sdk/react";
+import { useStream } from "@langchain/react";
 
 function Chat() {
   const stream = useStream({ apiUrl: "http://localhost:2024", assistantId: "echo" });
@@ -548,6 +564,9 @@ function Chat() {
 Never ship a LangSmith or deployment API key to the browser. For a deployed server, route requests
 through your own backend (the hook accepts a custom `fetch`) and keep the key server-side, or
 put custom authentication in front of the server ([module 04](./04-langgraph-json.md)).
+[Start here](./00-layers.md#from-a-browser-usestream-behind-a-backend-for-frontend) walks through
+a runnable version, [`sample/web-ui`](../sample/web-ui), where the Vite dev proxy plays that backend.
+Older examples import the hook from `@langchain/langgraph-sdk/react`, its 1.x location.
 References: [Frontend SDKs overview](https://docs.langchain.com/oss/javascript/langchain/frontend/overview),
 [`useStream` reference](https://reference.langchain.com/javascript/langchain-react/index/useStream),
 [Agent Chat UI](https://github.com/langchain-ai/agent-chat-ui),

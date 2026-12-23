@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 430" width="1190" height="430" role="img" aria-label="Server objects: graph, assistant, thread, run and checkpoints">
+<title>Server objects: graph, assistant, thread, run and checkpoints</title>
+
+<style>
+  .bg{fill:#F2F8FE}
+  .panel{fill:#D9EAF9;stroke:#1570D8;stroke-width:2.5}
+  .group{fill:#E3F0FB;stroke:#9FCBF0;stroke-width:2}
+  .box{fill:#F4F9FE;stroke:#9FCBF0;stroke-width:2}
+  .you{fill:#FFFFFF;stroke:#1570D8;stroke-width:2.5}
+  .chip{fill:#FFFFFF;stroke:#9FCBF0;stroke-width:1.5}
+  .warn{fill:#FFF6E5;stroke:#E0A43A;stroke-width:2}
+  .tab{fill:#1570D8}
+  .tabtext{fill:#FFFFFF;font-weight:600;font-size:18px}
+  .t{fill:#14243B;font-weight:600;font-size:19px}
+  .s{fill:#3D5A80;font-size:14.5px}
+  .m{fill:#3D5A80;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .lbl{fill:#3D5A80;font-size:14px}
+  .glabel{fill:#14243B;font-weight:600;font-size:17px}
+  .h{fill:#14243B;font-weight:700;font-size:16px;letter-spacing:.04em}
+  .ln{fill:none;stroke:#3D556F;stroke-width:2}
+  .dash{fill:none;stroke:#3D556F;stroke-width:2;stroke-dasharray:6 6}
+  .head{fill:#3D556F}
+  text{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#0A1322}
+    .panel{fill:#0F2340;stroke:#4A9BF5}
+    .group{fill:#12294A;stroke:#2F5C90}
+    .box{fill:#152E52;stroke:#2F5C90}
+    .you{fill:#0A1A30;stroke:#4A9BF5}
+    .chip{fill:#0A1A30;stroke:#2F5C90}
+    .warn{fill:#2E2410;stroke:#B8862C}
+    .tab{fill:#2B7DE0}
+    .t,.glabel,.h{fill:#E6F0FB}
+    .s,.m,.lbl{fill:#A3BBD8}
+    .ln,.dash{stroke:#8CA3BA}
+    .head{fill:#8CA3BA}
+  }
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path class="head" d="M0,0 L10,5 L0,10 z"/>
+  </marker>
+</defs>
+
+<rect class="bg" x="0" y="0" width="1190" height="430" rx="28"/>
+<rect class="box" x="40" y="170" width="170" height="100" rx="16"/>
+<text class="t" x="125.0" y="205.0" text-anchor="middle">Graph</text>
+<text class="s" x="125.0" y="229.0" text-anchor="middle">registered in</text>
+<text class="s" x="125.0" y="249.0" text-anchor="middle">langgraph.json</text>
+<path class="ln" d="M210,220 L288,220" marker-end="url(#a)"/>
+<text class="lbl" x="249" y="208" text-anchor="middle">configure</text>
+<rect class="box" x="290" y="170" width="220" height="100" rx="16"/>
+<text class="t" x="400.0" y="205.0" text-anchor="middle">Assistant</text>
+<text class="s" x="400.0" y="229.0" text-anchor="middle">graph + context,</text>
+<text class="s" x="400.0" y="249.0" text-anchor="middle">versioned</text>
+<rect class="tab" x="590" y="32" width="299" height="52" rx="14"/>
+<rect class="panel" x="590" y="70" width="560" height="340" rx="22"/>
+<text class="tabtext" x="610" y="57" text-anchor="start">Thread  ·  one conversation</text>
+<rect class="you" x="620" y="110" width="230" height="80" rx="16"/>
+<text class="t" x="735.0" y="145.0" text-anchor="middle">Run 1</text>
+<text class="s" x="735.0" y="169.0" text-anchor="middle">first user message</text>
+<rect class="you" x="890" y="110" width="230" height="80" rx="16"/>
+<text class="t" x="1005.0" y="145.0" text-anchor="middle">Run 2</text>
+<text class="s" x="1005.0" y="169.0" text-anchor="middle">second user message</text>
+<path class="ln" d="M510,200 L560,200 L560,150 L618,150" marker-end="url(#a)"/>
+<text class="lbl" x="552" y="140" text-anchor="end">executes on</text>
+<circle class="box" cx="650" cy="290" r="20"/>
+<text class="m" x="650" y="296" text-anchor="middle">c0</text>
+<circle class="box" cx="740" cy="290" r="20"/>
+<text class="m" x="740" y="296" text-anchor="middle">c1</text>
+<path class="ln" d="M670,290 L718,290" marker-end="url(#a)"/>
+<circle class="box" cx="830" cy="290" r="20"/>
+<text class="m" x="830" y="296" text-anchor="middle">c2</text>
+<path class="ln" d="M760,290 L808,290" marker-end="url(#a)"/>
+<circle class="box" cx="920" cy="290" r="20"/>
+<text class="m" x="920" y="296" text-anchor="middle">c3</text>
+<path class="ln" d="M850,290 L898,290" marker-end="url(#a)"/>
+<circle class="box" cx="1010" cy="290" r="20"/>
+<text class="m" x="1010" y="296" text-anchor="middle">c4</text>
+<path class="ln" d="M940,290 L988,290" marker-end="url(#a)"/>
+<circle class="box" cx="1100" cy="290" r="20"/>
+<text class="m" x="1100" y="296" text-anchor="middle">c5</text>
+<path class="ln" d="M1030,290 L1078,290" marker-end="url(#a)"/>
+<path class="dash" d="M650,190 L650,268"/>
+<path class="dash" d="M830,190 L830,268"/>
+<path class="dash" d="M920,190 L920,268"/>
+<path class="dash" d="M1100,190 L1100,268"/>
+<text class="s" x="870" y="350" text-anchor="middle">checkpoints: the saved state after each step</text>
+<text class="m" x="870" y="372" text-anchor="middle">read with GET /threads/{id}/state and /history</text>
+<text class="s" x="275" y="340" text-anchor="middle">Run = an assistant executing once on a thread.</text>
+<text class="s" x="275" y="362" text-anchor="middle">No thread? A stateless run keeps nothing.</text>
+</svg>

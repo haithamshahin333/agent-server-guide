@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="What you write compared with what the Agent Server provides">
+<title>What you write compared with what the Agent Server provides</title>
+
+<style>
+  .bg{fill:#F2F8FE}
+  .panel{fill:#D9EAF9;stroke:#1570D8;stroke-width:2.5}
+  .group{fill:#E3F0FB;stroke:#9FCBF0;stroke-width:2}
+  .box{fill:#F4F9FE;stroke:#9FCBF0;stroke-width:2}
+  .you{fill:#FFFFFF;stroke:#1570D8;stroke-width:2.5}
+  .chip{fill:#FFFFFF;stroke:#9FCBF0;stroke-width:1.5}
+  .warn{fill:#FFF6E5;stroke:#E0A43A;stroke-width:2}
+  .tab{fill:#1570D8}
+  .tabtext{fill:#FFFFFF;font-weight:600;font-size:18px}
+  .t{fill:#14243B;font-weight:600;font-size:19px}
+  .s{fill:#3D5A80;font-size:14.5px}
+  .m{fill:#3D5A80;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .lbl{fill:#3D5A80;font-size:14px}
+  .glabel{fill:#14243B;font-weight:600;font-size:17px}
+  .h{fill:#14243B;font-weight:700;font-size:16px;letter-spacing:.04em}
+  .ln{fill:none;stroke:#3D556F;stroke-width:2}
+  .dash{fill:none;stroke:#3D556F;stroke-width:2;stroke-dasharray:6 6}
+  .head{fill:#3D556F}
+  text{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#0A1322}
+    .panel{fill:#0F2340;stroke:#4A9BF5}
+    .group{fill:#12294A;stroke:#2F5C90}
+    .box{fill:#152E52;stroke:#2F5C90}
+    .you{fill:#0A1A30;stroke:#4A9BF5}
+    .chip{fill:#0A1A30;stroke:#2F5C90}
+    .warn{fill:#2E2410;stroke:#B8862C}
+    .tab{fill:#2B7DE0}
+    .t,.glabel,.h{fill:#E6F0FB}
+    .s,.m,.lbl{fill:#A3BBD8}
+    .ln,.dash{stroke:#8CA3BA}
+    .head{fill:#8CA3BA}
+  }
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path class="head" d="M0,0 L10,5 L0,10 z"/>
+  </marker>
+</defs>
+
+<rect class="bg" x="0" y="0" width="1200" height="500" rx="28"/>
+<rect class="you" x="40" y="110" width="250" height="300" rx="16"/>
+<text class="h" x="165" y="150" text-anchor="middle">YOU WRITE</text>
+<text class="t" x="165" y="205" text-anchor="middle">a graph</text>
+<text class="t" x="165" y="245" text-anchor="middle">its tools</text>
+<text class="t" x="165" y="285" text-anchor="middle">langgraph.json</text>
+<text class="s" x="165" y="360" text-anchor="middle">≈ the code in this repo's</text>
+<text class="m" x="165" y="380" text-anchor="middle">sample/my-agent</text>
+<path class="ln" d="M290,260 L348,260" marker-end="url(#a)"/>
+<rect class="tab" x="350" y="32" width="289" height="52" rx="14"/>
+<rect class="panel" x="350" y="70" width="810" height="400" rx="22"/>
+<text class="tabtext" x="370" y="57" text-anchor="start">The Agent Server gives you</text>
+<rect class="box" x="375" y="100" width="180" height="105" rx="16"/>
+<text class="t" x="465.0" y="137.5" text-anchor="middle">Threads</text>
+<text class="s" x="465.0" y="161.5" text-anchor="middle">conversations that</text>
+<text class="s" x="465.0" y="181.5" text-anchor="middle">survive restarts</text>
+<rect class="box" x="567" y="100" width="180" height="105" rx="16"/>
+<text class="t" x="657.0" y="137.5" text-anchor="middle">Streaming</text>
+<text class="s" x="657.0" y="161.5" text-anchor="middle">tokens and steps</text>
+<text class="s" x="657.0" y="181.5" text-anchor="middle">over SSE</text>
+<rect class="box" x="759" y="100" width="180" height="105" rx="16"/>
+<text class="t" x="849.0" y="137.5" text-anchor="middle">Background runs</text>
+<text class="s" x="849.0" y="161.5" text-anchor="middle">a durable queue</text>
+<text class="s" x="849.0" y="181.5" text-anchor="middle">and workers</text>
+<rect class="box" x="951" y="100" width="180" height="105" rx="16"/>
+<text class="t" x="1041.0" y="137.5" text-anchor="middle">Double-texting</text>
+<text class="s" x="1041.0" y="161.5" text-anchor="middle">what a second message</text>
+<text class="s" x="1041.0" y="181.5" text-anchor="middle">does mid-run</text>
+<rect class="box" x="375" y="220" width="180" height="105" rx="16"/>
+<text class="t" x="465.0" y="257.5" text-anchor="middle">Human in the loop</text>
+<text class="s" x="465.0" y="281.5" text-anchor="middle">interrupt, then</text>
+<text class="s" x="465.0" y="301.5" text-anchor="middle">resume later</text>
+<rect class="box" x="567" y="220" width="180" height="105" rx="16"/>
+<text class="t" x="657.0" y="257.5" text-anchor="middle">Crons, webhooks</text>
+<text class="s" x="657.0" y="281.5" text-anchor="middle">scheduled runs,</text>
+<text class="s" x="657.0" y="301.5" text-anchor="middle">completion callbacks</text>
+<rect class="box" x="759" y="220" width="180" height="105" rx="16"/>
+<text class="t" x="849.0" y="257.5" text-anchor="middle">Crash recovery</text>
+<text class="s" x="849.0" y="281.5" text-anchor="middle">resume from the</text>
+<text class="s" x="849.0" y="301.5" text-anchor="middle">last checkpoint</text>
+<rect class="box" x="951" y="220" width="180" height="105" rx="16"/>
+<text class="t" x="1041.0" y="257.5" text-anchor="middle">Assistants</text>
+<text class="s" x="1041.0" y="281.5" text-anchor="middle">versioned configs</text>
+<text class="s" x="1041.0" y="301.5" text-anchor="middle">of one graph</text>
+<rect class="box" x="375" y="340" width="180" height="105" rx="16"/>
+<text class="t" x="465.0" y="377.5" text-anchor="middle">Long-term store</text>
+<text class="s" x="465.0" y="401.5" text-anchor="middle">memory across</text>
+<text class="s" x="465.0" y="421.5" text-anchor="middle">threads</text>
+<rect class="box" x="567" y="340" width="180" height="105" rx="16"/>
+<text class="t" x="657.0" y="377.5" text-anchor="middle">Auth hooks</text>
+<text class="s" x="657.0" y="401.5" text-anchor="middle">who may call,</text>
+<text class="s" x="657.0" y="421.5" text-anchor="middle">who sees which thread</text>
+<rect class="box" x="759" y="340" width="180" height="105" rx="16"/>
+<text class="t" x="849.0" y="377.5" text-anchor="middle">Health, metrics</text>
+<text class="s" x="849.0" y="401.5" text-anchor="middle">/ok, /info,</text>
+<text class="s" x="849.0" y="421.5" text-anchor="middle">Prometheus /metrics</text>
+<rect class="box" x="951" y="340" width="180" height="105" rx="16"/>
+<text class="t" x="1041.0" y="377.5" text-anchor="middle">MCP and A2A</text>
+<text class="s" x="1041.0" y="401.5" text-anchor="middle">your agent as a tool</text>
+<text class="s" x="1041.0" y="421.5" text-anchor="middle">for other agents</text>
+</svg>

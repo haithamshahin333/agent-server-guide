@@ -1,0 +1,16 @@
+:root { font-family: Inter, system-ui, sans-serif; color: #0b2545; background: #f4f9fe; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+header p { color: #4a6380; font-size: 13px; margin: 0 0 16px; }
+code { background: #e3f0fb; padding: 1px 5px; border-radius: 4px; }
+.messages { list-style: none; padding: 0; display: grid; gap: 8px; }
+.messages li { background: #fff; border: 1px solid #c6e1f8; border-radius: 10px; padding: 10px 12px; display: grid; gap: 2px; }
+.messages li.human { border-color: #8dbde8; background: #e3f0fb; }
+.messages li.tool { font-family: ui-monospace, monospace; font-size: 13px; }
+.messages b { font-size: 11px; text-transform: uppercase; color: #4a6380; }
+form { display: flex; gap: 8px; margin-top: 16px; }
+input { flex: 1; padding: 10px 12px; border: 1px solid #8dbde8; border-radius: 8px; font: inherit; }
+button { padding: 8px 14px; border-radius: 8px; border: 1px solid #23609f; background: #23609f; color: #fff; font: inherit; cursor: pointer; }
+header button { padding: 2px 8px; font-size: 12px; background: #fff; color: #23609f; }
+button:disabled { opacity: .6; }
+.error { color: #a4262c; }

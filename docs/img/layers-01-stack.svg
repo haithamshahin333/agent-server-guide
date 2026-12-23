@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" role="img" aria-label="The three layers: clients call the Agent Server, which runs your agent">
+<title>The three layers: clients call the Agent Server, which runs your agent</title>
+
+<style>
+  .bg{fill:#F2F8FE}
+  .panel{fill:#D9EAF9;stroke:#1570D8;stroke-width:2.5}
+  .group{fill:#E3F0FB;stroke:#9FCBF0;stroke-width:2}
+  .box{fill:#F4F9FE;stroke:#9FCBF0;stroke-width:2}
+  .you{fill:#FFFFFF;stroke:#1570D8;stroke-width:2.5}
+  .chip{fill:#FFFFFF;stroke:#9FCBF0;stroke-width:1.5}
+  .warn{fill:#FFF6E5;stroke:#E0A43A;stroke-width:2}
+  .tab{fill:#1570D8}
+  .tabtext{fill:#FFFFFF;font-weight:600;font-size:18px}
+  .t{fill:#14243B;font-weight:600;font-size:19px}
+  .s{fill:#3D5A80;font-size:14.5px}
+  .m{fill:#3D5A80;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .lbl{fill:#3D5A80;font-size:14px}
+  .glabel{fill:#14243B;font-weight:600;font-size:17px}
+  .h{fill:#14243B;font-weight:700;font-size:16px;letter-spacing:.04em}
+  .ln{fill:none;stroke:#3D556F;stroke-width:2}
+  .dash{fill:none;stroke:#3D556F;stroke-width:2;stroke-dasharray:6 6}
+  .head{fill:#3D556F}
+  text{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#0A1322}
+    .panel{fill:#0F2340;stroke:#4A9BF5}
+    .group{fill:#12294A;stroke:#2F5C90}
+    .box{fill:#152E52;stroke:#2F5C90}
+    .you{fill:#0A1A30;stroke:#4A9BF5}
+    .chip{fill:#0A1A30;stroke:#2F5C90}
+    .warn{fill:#2E2410;stroke:#B8862C}
+    .tab{fill:#2B7DE0}
+    .t,.glabel,.h{fill:#E6F0FB}
+    .s,.m,.lbl{fill:#A3BBD8}
+    .ln,.dash{stroke:#8CA3BA}
+    .head{fill:#8CA3BA}
+  }
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path class="head" d="M0,0 L10,5 L0,10 z"/>
+  </marker>
+</defs>
+
+<rect class="bg" x="0" y="0" width="1200" height="650" rx="28"/>
+<text class="h" x="155" y="64" text-anchor="middle">LAYER 3 · CLIENTS</text>
+<rect class="box" x="40" y="90" width="230" height="90" rx="16"/>
+<text class="t" x="155.0" y="130.0" text-anchor="middle">Web UI</text>
+<text class="s" x="155.0" y="154.0" text-anchor="middle">React useStream</text>
+<path class="ln" d="M270,135 L300,135"/>
+<rect class="box" x="40" y="205" width="230" height="90" rx="16"/>
+<text class="t" x="155.0" y="245.0" text-anchor="middle">Backend service</text>
+<text class="s" x="155.0" y="269.0" text-anchor="middle">Python or JS SDK</text>
+<path class="ln" d="M270,250 L300,250"/>
+<rect class="box" x="40" y="320" width="230" height="90" rx="16"/>
+<text class="t" x="155.0" y="360.0" text-anchor="middle">Schedules, webhooks</text>
+<text class="s" x="155.0" y="384.0" text-anchor="middle">crons, run callbacks</text>
+<path class="ln" d="M270,365 L300,365"/>
+<rect class="box" x="40" y="435" width="230" height="90" rx="16"/>
+<text class="t" x="155.0" y="475.0" text-anchor="middle">Other agents</text>
+<text class="s" x="155.0" y="499.0" text-anchor="middle">RemoteGraph, MCP, A2A</text>
+<path class="ln" d="M270,480 L300,480"/>
+<path class="ln" d="M300,135 L300,480"/>
+<rect class="chip" x="92" y="565" width="110" height="28" rx="14"/>
+<text class="m" x="147.0" y="584" text-anchor="middle">HTTP + SSE</text>
+<rect class="tab" x="380" y="32" width="251" height="52" rx="14"/>
+<rect class="panel" x="380" y="70" width="780" height="540" rx="22"/>
+<text class="tabtext" x="400" y="57" text-anchor="start">Layer 2 · Agent Server</text>
+<rect class="box" x="410" y="110" width="260" height="100" rx="16"/>
+<text class="t" x="540.0" y="145.0" text-anchor="middle">Run APIs</text>
+<text class="s" x="540.0" y="169.0" text-anchor="middle">assistants, threads, runs,</text>
+<text class="s" x="540.0" y="189.0" text-anchor="middle">crons, store</text>
+<rect class="box" x="410" y="260" width="260" height="100" rx="16"/>
+<text class="t" x="540.0" y="295.0" text-anchor="middle">Task queue</text>
+<text class="s" x="540.0" y="319.0" text-anchor="middle">background runs, retries,</text>
+<text class="s" x="540.0" y="339.0" text-anchor="middle">double-texting</text>
+<rect class="box" x="410" y="470" width="260" height="100" rx="16"/>
+<text class="t" x="540.0" y="505.0" text-anchor="middle">Streaming</text>
+<text class="s" x="540.0" y="529.0" text-anchor="middle">and run controls:</text>
+<text class="s" x="540.0" y="549.0" text-anchor="middle">SSE, join, cancel</text>
+<path class="ln" d="M300,135 L408,135" marker-end="url(#a)"/>
+<text class="lbl" x="345" y="125" text-anchor="middle">requests</text>
+<path class="ln" d="M408,520 L302,520" marker-end="url(#a)"/>
+<text class="lbl" x="345" y="546" text-anchor="middle">events</text>
+<path class="ln" d="M540,210 L540,258" marker-end="url(#a)"/>
+<rect class="group" x="720" y="110" width="410" height="280" rx="18"/>
+<text class="glabel" x="1110" y="140" text-anchor="end">Durable execution · workers</text>
+<rect class="you" x="750" y="160" width="350" height="200" rx="16"/>
+<text class="h" x="925" y="200" text-anchor="middle">LAYER 1 · YOUR AGENT</text>
+<text class="t" x="925" y="232" text-anchor="middle">graph · model · tools</text>
+<text class="s" x="925" y="258" text-anchor="middle">your business logic</text>
+<rect class="chip" x="843" y="290" width="144" height="28" rx="14"/>
+<text class="m" x="915.0" y="309" text-anchor="middle">langgraph.json</text>
+<text class="s" x="925" y="345" text-anchor="middle">registers it with the server</text>
+<path class="ln" d="M670,310 L718,310" marker-end="url(#a)"/>
+<rect class="box" x="720" y="470" width="410" height="100" rx="16"/>
+<text class="t" x="925.0" y="505.0" text-anchor="middle">Durable state</text>
+<text class="s" x="925.0" y="529.0" text-anchor="middle">PostgreSQL: threads, checkpoints, store</text>
+<text class="s" x="925.0" y="549.0" text-anchor="middle">Redis: wake-ups, cancel, stream fan-out</text>
+<path class="ln" d="M925,392 L925,468" marker-end="url(#a)" marker-start="url(#a)"/>
+<path class="ln" d="M780,390 L780,430 L540,430 L540,468" marker-end="url(#a)"/>
+</svg>
