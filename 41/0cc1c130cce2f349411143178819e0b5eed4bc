@@ -1,0 +1,73 @@
+sample/web-ui/index.html
+  s_3953296012f51f::t_a784bf95d92738 1-12
+docs/05-api-surface.md
+  s_3953296012f51f::t_84330513360977 25,31,88,376-380
+  s_3953296012f51f::t_fdff04f44aec24 539-540,549,567-569
+  s_3953296012f51f::t_c66981dd5cd186 13,16,24,32-37,90-92,360-362,367-370,373-375
+sample/web-ui/vite.config.js
+  s_3953296012f51f::t_a784bf95d92738 1-32
+docs/img/layers-04-server.svg
+  s_3953296012f51f::t_362211ad62195b 1-105
+README.md
+  s_3953296012f51f::t_c66981dd5cd186 87-89,96-97
+  s_3953296012f51f::t_84330513360977 113-131
+  s_3953296012f51f::t_fdff04f44aec24 22-24,35,60
+docs/00-orientation.md
+  s_3953296012f51f::t_fdff04f44aec24 7-10,116
+docs/img/layers-06-clients.svg
+  s_3953296012f51f::t_362211ad62195b 1-74
+docs/img/layers-02-agent.svg
+  s_3953296012f51f::t_362211ad62195b 1-84
+sample/web-ui/package.json
+  s_3953296012f51f::t_a784bf95d92738 1-19
+sample/web-ui/src/Chat.jsx
+  s_3953296012f51f::t_a784bf95d92738 1-39,42-77
+  s_3953296012f51f::t_98a047fb3486da 40-41
+docs/img/layers-figures.py
+  s_3953296012f51f::t_bb739a5dc8006a 206
+  s_3953296012f51f::t_362211ad62195b 129,138-141,147-148,205,207-208,221,257-259,263
+  s_3953296012f51f::t_1e6b72aa975e1f 1-128,130-137,142-145,149-204,209-220,222-256,260-262,264-333
+  s_3953296012f51f::t_af87b46e785282 146
+docs/img/layers-01-stack.svg
+  s_3953296012f51f::t_362211ad62195b 1-77,81-102
+  s_3953296012f51f::t_af87b46e785282 78-80
+sample/web-ui/.env.example
+  s_3953296012f51f::t_a784bf95d92738 1-5
+docs/00-layers.md
+  s_3953296012f51f::t_370d2bb46a4a39 1-87,92-117,119-175,177-228,230-256,259-302,304-317,323-394,396-397,402-458,460-471
+  s_3953296012f51f::t_c66981dd5cd186 118,176
+  s_3953296012f51f::t_fa4f182df2953c 88-91,303,318-322,395,398-401,472
+  s_3953296012f51f::t_84330513360977 229,257-258,459
+sample/web-ui/README.md
+  s_3953296012f51f::t_defc2974629da8 1-39
+sample/web-ui/src/styles.css
+  s_3953296012f51f::t_a784bf95d92738 1-16
+sample/web-ui/src/main.jsx
+  s_3953296012f51f::t_a784bf95d92738 1-10
+sample/web-ui/.gitignore
+  s_3953296012f51f::t_a784bf95d92738 1-3
+docs/img/layers-03-project.svg
+  s_3953296012f51f::t_362211ad62195b 1-84
+docs/img/layers-07-packages.svg
+  s_3953296012f51f::t_362211ad62195b 1-78
+docs/img/layers-05-objects.svg
+  s_3953296012f51f::t_362211ad62195b 1-92
+sample/web-ui/package-lock.json
+  s_3953296012f51f::t_d978e0f96e4965 1-1165
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "410cc1c130cce2f349411143178819e0b5eed4bc",
+  "prompts": {},
+  "sessions": {
+    "s_3953296012f51f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "794a9467-09aa-4ddf-a450-9315027b8935",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "haithamshahin333 <42976403+haithamshahin333@users.noreply.github.com>"
+    }
+  }
+}
